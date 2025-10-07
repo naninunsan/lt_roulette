@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チームビルディングお題ルーレット</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <button id="settings-btn" class="corner-button">⚙︎ 設定</button>
+
+    <div id="app-container">
+        
+        <div id="start-screen" class="screen active">
+            <h1 class="main-title">お題ランダムルーレット &times; LT</h1>
+            
+            <div class="main-content-box">
+                <h2>ルーレットをはじめよう</h2>
+                <p>Enter または 下のボタンでスタート</p>
+
+                <p id="current-member-text">次の発表者: <span id="member-display">まだメンバーがいません</span></p>
+
+                <button id="start-roulette-btn">ルーレット開始</button>
+
+                <p class="stats-text" id="stats-display">お題数: 10個 | タイマー: 02:00</p>
+            </div>
+            
+        </div>
+
+        <div id="roulette-screen" class="screen">
+            <h2>ルーレット回転中...</h2>
+            <div id="roulette-display">何が出るかな？</div>
+            <p>Enterキーを押すか、下のボタンをクリックしてストップ！</p>
+            <button id="stop-roulette-btn">ストップ</button>
+        </div>
+
+        <div id="topic-screen" class="screen">
+            <h2>今回のお題は...</h2>
+            <div id="selected-topic" class="topic-box"></div>
+            <p>さあ、LTを始めましょう！</p>
+            <button id="start-lt-btn">LTスタート</button>
+        </div>
+
+        <div id="timer-screen" class="screen">
+            <h2 id="timer-topic-display"></h2>
+            <div id="timer-display">02:00</div>
+            <div id="timer-controls">
+                <button id="pause-resume-btn">一時停止</button>
+                <button id="force-stop-btn">強制終了</button>
+            </div>
+            <p id="timer-status"></p>
+        </div>
+        
+    </div>
+
+    <div class="app-footer">
+        <details id="log-details">
+            <summary id="log-summary">発表ログ (0件)</summary>
+            <div id="footer-history-log"></div>
+        </details>
+        <p class="enter-note">Enterキーで場所を問わず、クリック可能な場所（ボタンなど）と同じ動作をします。</p>
+    </div>
+    
+    <div id="confetti-container"></div>
+    
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>設定</h2>
+
+            <label for="topics-input">📝 お題をカンマ区切りで編集:</label>
+            <textarea id="topics-input" rows="6"></textarea>
+            <small>例: 好きな食べ物,最近ハマっていること,特技</small>
+
+            <label for="members-input">🧑‍💻 参加メンバーを改行区切りで編集:</label>
+            <textarea id="members-input" rows="4"></textarea>
+            <small>例:<br>田中<br>佐藤<br>高橋</small>
+            
+            <label for="timer-seconds-input">⏱️ LTタイマー秒数 (デフォルト: 120秒):</label>
+            <input type="number" id="timer-seconds-input" min="30" max="600" value="120">
+            
+            <button id="save-settings-btn">設定を保存</button>
+
+            <h3>発表履歴</h3>
+            <div id="history-log"></div>
+            <button id="reset-data-btn" class="warning-btn">データと履歴をリセット</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>

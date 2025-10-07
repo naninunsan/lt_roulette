@@ -1,0 +1,319 @@
+/* 基本的なリセットとフォント設定 */
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column; /* フッターを下に配置するため */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    margin: 0;
+    color: #333;
+    position: relative;
+    padding-top: 60px; /* 設定ボタンのスペースを確保 */
+}
+
+/* アプリ全体と画面切り替えのスタイル */
+#app-container {
+    background-color: #ffffff;
+    /* padding: 30px; */ /* paddingはmain-content-boxで調整 */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* 影を薄めに */
+    text-align: center;
+    width: 90%;
+    max-width: 40%;
+    position: relative;
+    padding: 30px 0 0 0; /* タイトルとコンテンツボックスの間隔 */
+}
+
+.screen {
+    display: none; /* 初期状態では非表示 */
+}
+
+.screen.active {
+    display: block; /* .active クラスがついた画面のみ表示 */
+}
+
+/* 1. ルーレットスタート画面のタイトル */
+h1.main-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+/* 2. メインコンテンツボックスのスタイル（画像に合わせた調整） */
+.main-content-box {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 40px 20px;
+    box-shadow: none;
+    margin: 0 20px 20px 20px; /* app-container内の左右に余白 */
+}
+
+.main-content-box h2 {
+    font-size: 46px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#start-screen p {
+    color: #555;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#current-member-text {
+    font-size: 32px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* ボタンの共通スタイル */
+button {
+    background-color: #007bff; /* 青系に */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.warning-btn {
+    background-color: #e74c3c;
+}
+
+.warning-btn:hover {
+    background-color: #c0392b;
+}
+
+/* ルーレット開始ボタン (個別の調整) */
+#start-roulette-btn {
+    padding: 12px 40px;
+    font-size: 18px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+/* 統計情報のテキスト */
+.stats-text {
+    font-size: 14px;
+    color: #777;
+    margin-top: 20px;
+}
+
+/* ルーレット表示と選択されたお題のボックス */
+#roulette-display, .topic-box {
+    font-size: 34px;
+    font-weight: bold;
+    color: #e3bc80;
+    margin: 20px 0;
+    padding: 15px;
+    border: 3px solid #f1c40f;
+    border-radius: 8px;
+    background-color: #fffde7;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.topic-box {
+    color: #27ae60;
+    border-color: #2ecc71;
+    background-color: #e9f7ef;
+    font-size: 28px;
+}
+
+/* タイマー画面 */
+#timer-display {
+    font-size: 180px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 30px 0;
+    letter-spacing: 2px;
+}
+
+#timer-controls button {
+    margin: 0 10px;
+}
+
+#timer-status {
+    font-size: 20px;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* 設定ボタン (右上) */
+.corner-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    background-color: #95a5a6;
+    z-index: 10;
+}
+
+.corner-button:hover {
+    background-color: #7f8c8d;
+}
+
+/* モーダルウィンドウ (設定) */
+.modal {
+    display: none; /* 初期状態では非表示 */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4); /* 半透明の黒 */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.modal-content textarea,
+.modal-content input[type="number"] {
+    width: 96%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+#history-log {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    padding: 10px;
+    background-color: #f9f9f9;
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* 5. フッターエリア (ログと注釈) */
+.app-footer {
+    width: 90%;
+    max-width: 40%;
+    text-align: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.enter-note {
+    font-size: 12px;
+    color: #999;
+    margin-top: 15px;
+}
+
+/* ログの表示スタイル */
+#log-details {
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    cursor: pointer;
+}
+
+#log-summary {
+    font-weight: bold;
+    color: #555;
+    list-style: none; /* デフォルトのマーカーを消す */
+}
+
+/* detailsタグのマーカーをカスタム */
+#log-details {
+    list-style: none;
+}
+#log-details summary::-webkit-details-marker {
+    display: none;
+}
+#log-details summary::before {
+    content: '▶︎'; /* 閉じた時のマーカー */
+    margin-right: 5px;
+    font-size: 10px;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+#log-details[open] summary::before {
+    content: '▼'; /* 開いた時のマーカー */
+    transform: rotate(0deg);
+}
+
+#footer-history-log {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 13px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* 紙吹雪のスタイル */
+#confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
